@@ -4,11 +4,6 @@ services:
     restart: unless-stopped
     expose:
       - "80"
-    environment:
-      - WORDPRESS_DB_HOST=${WORDPRESS_DB_HOST:-10.0.1.50}
-      - WORDPRESS_DB_NAME=${WORDPRESS_DB_NAME}
-      - WORDPRESS_DB_USER=${WORDPRESS_DB_USER}
-      - WORDPRESS_DB_PASSWORD=${WORDPRESS_DB_PASSWORD}
     volumes:
       - wordpress-files:/var/www/html
 
