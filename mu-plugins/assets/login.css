@@ -1,0 +1,183 @@
+body.login::before {
+    content: "";
+    position: fixed;
+    inset: -20px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+                      url('kaaijkwebdesign-login-wallpaper.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    z-index: -1;
+}
+
+.login h1 a {
+    background-image: url('logo-kaaijkwebdesign-big-white.svg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 240px;
+    height: 80px;
+    margin-bottom: 24px;
+    filter: brightness(0) invert(1);
+}
+
+body.login {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#login {
+    width: 100%;
+    max-width: 380px;
+    padding: 24px 16px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.login form {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 5px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    padding: 30px 28px;
+    margin-top: 0;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.login label {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.login form .input,
+.login input[type="password"],
+.login input[type="text"] {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 5px;
+    color: #ffffff;
+    padding: 10px 14px;
+    font-size: 15px;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login form .input:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+
+.login .wp-pwd {
+    margin-bottom: 16px;
+}
+
+.login .wp-pwd .input {
+    margin-bottom: 0;
+    padding-right: 44px;
+}
+
+.login .button.wp-hide-pw {
+    color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    height: 36px;
+    width: 36px;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login .button.wp-hide-pw .dashicons {
+    position: static;
+    top: 0;
+}
+
+.login .button.wp-hide-pw:hover,
+.login .button.wp-hide-pw:focus,
+.login .button.wp-hide-pw:active {
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    transform: translateY(-50%);
+}
+
+.login form .forgetmenot {
+    float: none;
+    margin-bottom: 18px;
+}
+
+.login form p.submit {
+    margin: 0;
+}
+
+.wp-core-ui .button-primary {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    height: auto;
+    font-size: 15px;
+    font-weight: 600;
+    text-shadow: none;
+    box-shadow: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+    background: #ffffff;
+    color: #0f172a;
+    transform: translateY(-1px);
+}
+
+.login #nav,
+.login #backtoblog {
+    text-align: center;
+    padding: 0;
+    margin: 14px 0 0;
+}
+
+.login #nav a,
+.login #backtoblog a {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover {
+    color: #ffffff;
+}
+
+.login .message,
+.login .notice,
+.login #login_error {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(12px);
+    color: #ffffff;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left-width: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}

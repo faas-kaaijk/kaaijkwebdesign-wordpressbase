@@ -1,0 +1,585 @@
+/* =========================================================
+   KaaijkWebdesign Core — Moderne Admin UI & Animaties
+   ========================================================= */
+
+@keyframes kwFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kwFlyoutIn {
+    from {
+        opacity: 0;
+        transform: translateX(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* === Basis typografie === */
+html,
+body.wp-admin {
+    background: #f4f6f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap h1,
+.wrap h2 {
+    letter-spacing: -0.015em;
+    color: #0f172a;
+}
+
+/* === Bovenbalk === */
+#wpadminbar {
+    background: rgba(15, 23, 42, 0.96) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar .ab-icon:before,
+#wpadminbar .ab-item:before {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: color 0.18s ease, background 0.18s ease;
+}
+
+#wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar .ab-top-menu > li:hover > .ab-item,
+#wpadminbar .ab-top-menu > li > .ab-item:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+#wpadminbar .ab-top-menu > li:hover > .ab-item .ab-icon:before,
+#wpadminbar .ab-top-menu > li:hover > .ab-item:before {
+    color: #ffffff !important;
+}
+
+#wpadminbar .menupop .ab-sub-wrapper {
+    background: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    animation: kwFadeUp 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#wpadminbar .ab-submenu .ab-item:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Eigen klein logo in de bovenbalk */
+#wpadminbar #wp-admin-bar-kaaijk-logo > .ab-item {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+#wpadminbar .kaaijk-admin-logo {
+    height: 18px;
+    width: auto;
+    display: block;
+    filter: brightness(0) invert(1);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#wpadminbar #wp-admin-bar-kaaijk-logo:hover .kaaijk-admin-logo {
+    transform: scale(1.08);
+}
+
+/* === Bredere, luchtige zijbalk + vloeiende collapse-animatie === */
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#wpcontent,
+#wpfooter {
+    transition: margin-left 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media screen and (min-width: 961px) {
+    body:not(.folded) #adminmenuback,
+    body:not(.folded) #adminmenuwrap,
+    body:not(.folded) #adminmenu {
+        width: 220px;
+    }
+
+    body:not(.folded):not(.is-fullscreen-mode) #wpcontent,
+    body:not(.folded):not(.is-fullscreen-mode) #wpfooter {
+        margin-left: 220px;
+    }
+
+    body:not(.folded) #adminmenu li.wp-not-current-submenu > .wp-submenu,
+    body:not(.folded) #adminmenu li.wp-not-current-submenu.opensub > .wp-submenu {
+        left: 214px;
+    }
+
+    /* Grote merk-header bovenaan de zijbalk (fade + collapse vloeiend mee) */
+    #adminmenu::before {
+        content: "";
+        display: block;
+        height: 54px;
+        margin: 12px 16px 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background-image: url('logo-kaaijkwebdesign-big-white.svg');
+        background-repeat: no-repeat;
+        background-position: left center;
+        background-size: 148px auto;
+        filter: brightness(0) invert(1);
+        opacity: 0.92;
+        overflow: hidden;
+        transition: height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    margin 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    padding 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.18s ease;
+    }
+
+    body.folded #adminmenu::before {
+        height: 0;
+        margin: 0;
+        padding: 0;
+        border-bottom: none;
+        opacity: 0;
+    }
+}
+
+/* === Linker zijbalk styling === */
+#adminmenu,
+#adminmenuwrap,
+#adminmenuback {
+    background: linear-gradient(180deg, #0f172a 0%, #0b1222 100%) !important;
+}
+
+#adminmenuwrap {
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    z-index: 9990;
+}
+
+#adminmenu li.wp-menu-separator {
+    height: 1px !important;
+    margin: 10px 16px !important;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.folded #adminmenu li.wp-menu-separator {
+    margin: 8px 6px !important;
+}
+
+#adminmenu div.separator {
+    display: none;
+}
+
+#adminmenu li.menu-top,
+#adminmenu li.wp-has-current-submenu,
+#adminmenu li.current {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 2px 10px !important;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.folded #adminmenu li.menu-top,
+.folded #adminmenu li.wp-has-current-submenu,
+.folded #adminmenu li.current {
+    padding: 2px 0 !important;
+}
+
+#adminmenu a {
+    color: rgba(255, 255, 255, 0.72) !important;
+    box-shadow: none !important;
+}
+
+#adminmenu div.wp-menu-name {
+    padding: 9px 10px 9px 38px;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.18s ease;
+}
+
+.folded #adminmenu div.wp-menu-name {
+    opacity: 0;
+}
+
+#adminmenu div.wp-menu-image {
+    width: 36px;
+    height: 36px;
+}
+
+#adminmenu div.wp-menu-image:before {
+    color: rgba(255, 255, 255, 0.52) !important;
+    padding: 8px 0;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+#adminmenu li.menu-top > a {
+    border-radius: 10px;
+    transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.2s ease,
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Zachte hover-animatie op hoofdmenu-items */
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li.menu-top > a:hover,
+#adminmenu li.menu-top > a:focus {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#adminmenu li.menu-top:hover > a,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li.menu-top > a:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    transform: translateX(3px);
+}
+
+.folded #adminmenu li.menu-top:hover > a,
+.folded #adminmenu li.opensub > a.menu-top {
+    transform: none;
+}
+
+#adminmenu li.menu-top:hover div.wp-menu-image:before,
+#adminmenu li.opensub > a.menu-top div.wp-menu-image:before {
+    color: #ffffff !important;
+}
+
+/* Actieve menu-item + verticale accent-indicator */
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu {
+    background: rgba(255, 255, 255, 0.13) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    transform: none;
+}
+
+body:not(.folded) #adminmenu li.current::before,
+body:not(.folded) #adminmenu li.wp-has-current-submenu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    height: 20px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+}
+
+#adminmenu li.current div.wp-menu-image:before,
+#adminmenu li.wp-has-current-submenu div.wp-menu-image:before {
+    color: #ffffff !important;
+}
+
+/* Alle ouderwetse driehoekjes / pijltjes weghalen (ook het zwarte pijltje bij hover!) */
+ul#adminmenu a.wp-has-current-submenu:after,
+ul#adminmenu > li.current > a.current:after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover:after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within:after,
+#adminmenu li.opensub:after,
+#adminmenu li.wp-has-submenu:after {
+    display: none !important;
+}
+
+/* Opengeklapt submenu (ALLÉÉN als zijbalk NIET ingeklapt is!) */
+body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-radius: 10px;
+    margin: 4px 0 6px !important;
+    padding: 6px 0 !important;
+    box-shadow: none !important;
+}
+
+/* Zwevende flyout-submenu's (zowel bij hover als in ingeklapte .folded modus) */
+#adminmenu .wp-not-current-submenu .wp-submenu,
+.folded #adminmenu .wp-submenu {
+    background: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+    padding: 6px 0 8px !important;
+    animation: kwFlyoutIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Header-titel in ingeklapte flyout (geen fel WordPress-blauw meer!) */
+#adminmenu .wp-submenu .wp-submenu-head {
+    background: transparent !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 14px !important;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#adminmenu .wp-submenu a {
+    color: rgba(255, 255, 255, 0.66) !important;
+    border-radius: 7px;
+    margin: 2px 8px;
+    padding: 6px 10px !important;
+    font-size: 13px;
+    box-shadow: none !important;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+#adminmenu .wp-submenu a:hover,
+#adminmenu .wp-submenu a:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    transform: translateX(2px);
+}
+
+#adminmenu .wp-submenu li.current a {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Collapse-knop onderaan netjes in stijl (geen blauw vakje meer) */
+#collapse-button {
+    color: rgba(255, 255, 255, 0.6) !important;
+    background: transparent !important;
+    margin: 4px 10px;
+    width: calc(100% - 20px);
+    border-radius: 8px;
+    transition: color 0.18s ease, background 0.18s ease;
+}
+
+.folded #collapse-button {
+    margin: 4px 0;
+    width: 100%;
+    border-radius: 0;
+}
+
+#collapse-button:hover,
+#collapse-button:focus {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+}
+
+#collapse-button .collapse-button-icon:after {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === Werkgebied + kaarten === */
+.postbox,
+.welcome-panel,
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+.postbox:hover,
+.card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+.postbox .postbox-header {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 4px 6px;
+}
+
+/* Tabellen */
+.wp-list-table {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.wp-list-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.wp-list-table tbody tr:hover {
+    background: #f1f5f9 !important;
+}
+
+.notice {
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    animation: kwFadeUp 0.2s ease;
+}
+
+/* === Knoppen met tastbare klik-animatie === */
+.wp-core-ui .button-primary {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+    padding: 2px 14px;
+    font-weight: 500;
+    text-shadow: none;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+    background: #1e293b !important;
+    border-color: #1e293b !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+}
+
+.wp-core-ui .button-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.wp-core-ui .button,
+.wp-core-ui .button-secondary {
+    border-radius: 8px;
+    border-color: #cbd5e1;
+    color: #0f172a;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.wp-core-ui .button:hover,
+.wp-core-ui .button-secondary:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+/* Invoervelden in wp-admin */
+.wp-admin input[type="text"],
+.wp-admin input[type="email"],
+.wp-admin input[type="url"],
+.wp-admin input[type="password"],
+.wp-admin textarea,
+.wp-admin select {
+    border-radius: 8px;
+    border-color: #cbd5e1;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wp-admin input:focus,
+.wp-admin textarea:focus,
+.wp-admin select:focus {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+}
+
+/* === Voettekst === */
+#wpfooter {
+    color: #64748b;
+}
+
+#wpfooter a {
+    color: #0f172a;
+    text-decoration: none;
+}
+
+#wpfooter a:hover {
+    text-decoration: underline;
+}
+
+/* === 1. Vloeiende app-pagina-overgangen (zijbalk & bovenbalk 100% stil, alleen inhoud animeert) === */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root) {
+    animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    opacity: 1;
+}
+
+#wpbody-content {
+    view-transition-name: kw-content;
+}
+
+::view-transition-old(kw-content) {
+    mix-blend-mode: normal;
+    animation: kwPageOut 0.08s ease-in forwards;
+}
+
+::view-transition-new(kw-content) {
+    opacity: 0;
+    mix-blend-mode: normal;
+    animation: kwPageIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+@keyframes kwPageOut {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes kwPageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* === 2. Getrapte kaart-animaties op het dashboard === */
+.meta-box-sortables .postbox:nth-child(1) { animation: kwFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both; }
+.meta-box-sortables .postbox:nth-child(2) { animation: kwFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.07s both; }
+.meta-box-sortables .postbox:nth-child(3) { animation: kwFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+.meta-box-sortables .postbox:nth-child(4) { animation: kwFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.17s both; }
+
+/* === 3. Dunne app-laadbalk helemaal bovenaan === */
+#kw-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 100%;
+    background: linear-gradient(90deg, #38bdf8, #ffffff, #38bdf8);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999999;
+}
+
+#kw-progress-bar.kw-loading {
+    opacity: 1;
+    animation: kwProgress 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kwProgress {
+    0%   { transform: scaleX(0.05); }
+    40%  { transform: scaleX(0.65); }
+    80%  { transform: scaleX(0.88); }
+    100% { transform: scaleX(0.95); }
+}
+
+/* Respecteer toegankelijkheid voor gebruikers die geen animaties willen */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
